@@ -1,0 +1,11 @@
+#!/usr/bin/env sh
+# Prevent accidental direct pushes to main from local developer workstations.
+
+protected_branch="main"
+while read -r local_ref local_sha remote_ref remote_sha; do
+  if [ "$remote_ref" = "refs/heads/$protected_branch" ]; then
+    echo "ERROR: Direct push to '$protected_branch' is blocked by team policy."
+    echo "Create a feature/bugfix/hotfix branch and open a Pull Request instead."
+    exit 1
+  fi
+done

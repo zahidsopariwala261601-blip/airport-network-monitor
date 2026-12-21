@@ -1,0 +1,15 @@
+#!/usr/bin/env sh
+# Prevent committing sensitive credential or key files.
+
+staged_files=$(git diff --cached --name-only --diff-filter=ACM)
+for file in $staged_files; do
+  case "$file" in
+    .env|.env.*|*.pem|*.key|*.p12|*.crt)
+      if [ "$file" != ".env.example" ]; then
+        echo "ERROR: Refusing to commit sensitive file '$file'."
+        echo "Remove it from staging with: git reset HEAD -- $file"
+        exit 1
+      fi
+      ;;
+  esac
+done
